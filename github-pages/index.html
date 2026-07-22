@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LOBIE · Acesso ao Painel</title>
+  <meta name="robots" content="noindex,nofollow">
+  <style>
+    :root{--navy:#0A1626;--ink:#16263a;--slate:#64748b;--line:#e2e8f0;--soft:#f8fafc;--cyan:#00BFEC;--cyan2:#0099c4;--green:#02A892;--red:#dc2626;--amber:#d97706}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+    body{min-height:100vh;background:radial-gradient(circle at 15% 10%,rgba(0,191,236,.14),transparent 32%),linear-gradient(155deg,#081421 0%,#0d263a 60%,#123d54 120%);display:grid;place-items:center;padding:24px}
+    .shell{width:min(980px,100%);display:grid;grid-template-columns:1.1fr .9fr;background:#fff;border:1px solid rgba(255,255,255,.25);border-radius:22px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.28)}
+    .brand{padding:48px;background:linear-gradient(160deg,#0A1626,#0e3047);color:#fff;position:relative;min-height:580px;display:flex;flex-direction:column;justify-content:space-between}
+    .brand:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--cyan),var(--green))}
+    .brand-mark{font-weight:800;font-size:24px;letter-spacing:3px}.brand small{display:block;margin-top:5px;font:600 10px ui-monospace,monospace;letter-spacing:2px;color:#8fe6ff}
+    .brand h1{font-size:34px;line-height:1.12;margin:36px 0 14px}.brand p{color:rgba(255,255,255,.72);line-height:1.75;max-width:46ch;font-size:14px}
+    .trust{display:grid;gap:10px;margin-top:28px}.trust div{display:flex;gap:10px;align-items:center;color:rgba(255,255,255,.82);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(2,168,146,.13)}
+    .form{padding:48px 42px;display:flex;flex-direction:column;justify-content:center;background:#fff}
+    .eyebrow{font:700 10px ui-monospace,monospace;letter-spacing:2px;color:var(--cyan2);text-transform:uppercase}.form h2{font-size:25px;margin:8px 0 8px;color:var(--navy)}.lead{font-size:13px;color:var(--slate);line-height:1.6;margin:0 0 26px}
+    label{display:block;font-size:11px;font-weight:700;color:#334155;margin:14px 0 7px}input{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:14px;outline:none;transition:.15s;background:#fff;color:var(--ink)}input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(0,191,236,.11)}
+    #code{font:700 24px ui-monospace,monospace;letter-spacing:8px;text-align:center}
+    button{width:100%;border:0;border-radius:10px;padding:13px 15px;font-size:13px;font-weight:750;cursor:pointer;margin-top:14px;transition:.15s}button:hover{transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}.primary{background:var(--cyan);color:var(--navy);box-shadow:0 8px 22px rgba(0,191,236,.23)}.secondary{background:var(--soft);color:#334155;border:1px solid var(--line)}
+    .status{min-height:42px;margin-top:14px;padding:10px 12px;border-radius:9px;font-size:11.5px;line-height:1.45;display:none}.status.show{display:block}.status.info{background:#eafaff;color:#08769a}.status.ok{background:#e7f6f2;color:#08715f}.status.err{background:#fff1f1;color:#a51f1f}.status.warn{background:#fff7e8;color:#8a5a00}
+    .step{display:none}.step.active{display:block}.meta{margin-top:22px;padding-top:17px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;color:var(--slate)}.meta button{width:auto;margin:0;padding:7px 9px;background:transparent;border:1px solid var(--line);font-size:10px}
+    .connection{display:flex;align-items:center;gap:7px}.connection i{width:7px;height:7px;border-radius:50%;background:#94a3b8}.connection.online i{background:var(--green)}.connection.offline i{background:var(--red)}
+    dialog{border:0;border-radius:16px;padding:0;box-shadow:0 24px 80px rgba(0,0,0,.3);width:min(520px,calc(100% - 28px))}dialog::backdrop{background:rgba(3,12,20,.66);backdrop-filter:blur(4px)}.dialog-body{padding:28px}.dialog-body h3{margin:0 0 8px}.dialog-body p{font-size:12px;color:var(--slate);line-height:1.55}.dialog-actions{display:flex;gap:8px}.dialog-actions button{width:auto;flex:1}
+    @media(max-width:760px){.shell{grid-template-columns:1fr}.brand{min-height:auto;padding:31px}.brand h1{font-size:27px}.trust{display:none}.form{padding:34px 25px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="brand">
+      <div>
+        <div class="brand-mark">LOBIE<small>GESTÃO INTELIGENTE</small></div>
+        <h1>Painel de acompanhamento de unidades</h1>
+        <p>O conteúdo completo é entregue pelo servidor autorizado somente depois da validação do acesso.</p>
+        <div class="trust"><div><span class="dot"></span>Acesso restrito ao domínio @lobie.com.br</div><div><span class="dot"></span>Código temporário de seis dígitos</div><div><span class="dot"></span>Sessão protegida e com expiração</div></div>
+      </div>
+      <p style="font-size:10.5px;margin:0">Documento confidencial · Relações com Investidores</p>
+    </section>
+    <section class="form">
+      <div class="eyebrow">Controle de acesso</div>
+      <h2>Entrar no painel</h2>
+      <p class="lead">Informe seu e-mail corporativo. O código será gerado pelo servidor local autorizado.</p>
+
+      <div id="stepEmail" class="step active">
+        <form id="emailForm">
+          <label for="email">E-mail corporativo</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="nome@lobie.com.br" required>
+          <button id="requestBtn" class="primary" type="submit">Solicitar código</button>
+        </form>
+      </div>
+
+      <div id="stepCode" class="step">
+        <form id="codeForm">
+          <label for="code">Código de seis dígitos</label>
+          <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+          <button id="verifyBtn" class="primary" type="submit">Validar e abrir painel</button>
+          <button id="backBtn" class="secondary" type="button">Trocar e-mail</button>
+        </form>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div class="meta"><span id="connection" class="connection"><i></i><span>Conexão não configurada</span></span><button id="configBtn" type="button">Configurar conexão</button></div>
+    </section>
+  </main>
+
+  <dialog id="configDialog">
+    <div class="dialog-body">
+      <div class="eyebrow">Servidor local</div>
+      <h3>Configurar endereço da conexão</h3>
+      <p>Cole o endereço HTTPS exibido pelo Cloudflare Tunnel. O valor fica salvo somente neste navegador.</p>
+      <label for="apiUrl">URL do servidor</label>
+      <input id="apiUrl" type="url" placeholder="https://exemplo.trycloudflare.com">
+      <div class="dialog-actions"><button id="cancelConfig" class="secondary" type="button">Cancelar</button><button id="saveConfig" class="primary" type="button">Salvar e testar</button></div>
+    </div>
+  </dialog>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'lobie_local_auth_api';
+  const els = {
+    emailForm: document.getElementById('emailForm'), codeForm: document.getElementById('codeForm'),
+    email: document.getElementById('email'), code: document.getElementById('code'),
+    stepEmail: document.getElementById('stepEmail'), stepCode: document.getElementById('stepCode'),
+    status: document.getElementById('status'), requestBtn: document.getElementById('requestBtn'), verifyBtn: document.getElementById('verifyBtn'),
+    backBtn: document.getElementById('backBtn'), configBtn: document.getElementById('configBtn'), configDialog: document.getElementById('configDialog'),
+    apiUrl: document.getElementById('apiUrl'), saveConfig: document.getElementById('saveConfig'), cancelConfig: document.getElementById('cancelConfig'), connection: document.getElementById('connection')
+  };
+  let currentEmail = '';
+  let apiBase = '';
+
+  function normalizeApi(value) {
+    value = String(value || '').trim().replace(/\/+$/, '');
+    if (!value) return '';
+    let url;
+    try { url = new URL(value); } catch { return ''; }
+    const local = ['localhost','127.0.0.1'].includes(url.hostname);
+    if (url.protocol !== 'https:' && !(local && url.protocol === 'http:')) return '';
+    return url.origin;
+  }
+  function setStatus(message, type='info') {
+    els.status.className = `status show ${type}`;
+    els.status.textContent = message;
+  }
+  function clearStatus(){ els.status.className='status'; els.status.textContent=''; }
+  function setBusy(button, busy, busyText){
+    if(!button.dataset.label) button.dataset.label=button.textContent;
+    button.disabled=busy; button.textContent=busy?busyText:button.dataset.label;
+  }
+  function setConnection(ok, text){
+    els.connection.className=`connection ${ok?'online':'offline'}`;
+    els.connection.querySelector('span').textContent=text;
+  }
+  function configureFromUrl(){
+    const p = new URLSearchParams(location.search).get('api');
+    const normalized = normalizeApi(p);
+    if(normalized){ localStorage.setItem(STORAGE_KEY, normalized); history.replaceState({},'',location.pathname); }
+    apiBase = normalizeApi(localStorage.getItem(STORAGE_KEY));
+    els.apiUrl.value = apiBase;
+  }
+  async function api(path, options={}){
+    if(!apiBase) throw new Error('Configure primeiro a conexão com o servidor local.');
+    const response = await fetch(apiBase + path, {
+      ...options,
+      headers: {'Content-Type':'application/json', ...(options.headers||{})}
+    });
+    let payload={};
+    try{payload=await response.json();}catch{}
+    if(!response.ok) throw new Error(payload.error || `Falha na comunicação (${response.status}).`);
+    return payload;
+  }
+  async function testConnection(showMessage=false){
+    if(!apiBase){setConnection(false,'Conexão não configurada');return false;}
+    try{
+      const controller=new AbortController(); const timeout=setTimeout(()=>controller.abort(),5000);
+      const res=await fetch(apiBase+'/health',{signal:controller.signal}); clearTimeout(timeout);
+      if(!res.ok) throw new Error();
+      setConnection(true,'Servidor local disponível');
+      if(showMessage)setStatus('Conexão estabelecida com sucesso.','ok');
+      return true;
+    }catch{setConnection(false,'Servidor local indisponível');if(showMessage)setStatus('Não foi possível acessar o servidor local. Confirme se o programa e o Cloudflare Tunnel estão ligados.','err');return false;}
+  }
+
+  els.emailForm.addEventListener('submit', async e => {
+    e.preventDefault(); clearStatus();
+    const email=els.email.value.trim().toLowerCase();
+    if(!/^[^\s@]+@lobie\.com\.br$/i.test(email)){setStatus('Utilize um e-mail válido terminado em @lobie.com.br.','err');return;}
+    setBusy(els.requestBtn,true,'Gerando código...');
+    try{
+      const result=await api('/auth/request-code',{method:'POST',body:JSON.stringify({email})});
+      currentEmail=email; els.stepEmail.classList.remove('active'); els.stepCode.classList.add('active'); els.code.focus();
+      setStatus(result.message || 'Código gerado. Consulte o computador autorizado.','ok');
+    }catch(err){setStatus(err.message,'err');}
+    finally{setBusy(els.requestBtn,false);}
+  });
+
+  els.code.addEventListener('input',()=>{els.code.value=els.code.value.replace(/\D/g,'').slice(0,6);});
+  els.codeForm.addEventListener('submit', async e => {
+    e.preventDefault(); clearStatus();
+    const code=els.code.value.trim();
+    if(!/^\d{6}$/.test(code)){setStatus('Digite exatamente seis números.','err');return;}
+    setBusy(els.verifyBtn,true,'Validando...');
+    try{
+      const result=await api('/auth/verify-code',{method:'POST',body:JSON.stringify({email:currentEmail,code})});
+      setStatus('Acesso validado. Abrindo o painel...','ok');
+      setTimeout(()=>location.href=result.exchangeUrl,350);
+    }catch(err){setStatus(err.message,'err');els.code.select();}
+    finally{setBusy(els.verifyBtn,false);}
+  });
+  els.backBtn.addEventListener('click',()=>{currentEmail='';els.code.value='';els.stepCode.classList.remove('active');els.stepEmail.classList.add('active');clearStatus();els.email.focus();});
+  els.configBtn.addEventListener('click',()=>{els.apiUrl.value=apiBase;els.configDialog.showModal();});
+  els.cancelConfig.addEventListener('click',()=>els.configDialog.close());
+  els.saveConfig.addEventListener('click',async()=>{
+    const normalized=normalizeApi(els.apiUrl.value);
+    if(!normalized){setStatus('Informe uma URL HTTPS válida do Cloudflare Tunnel.','err');return;}
+    apiBase=normalized;localStorage.setItem(STORAGE_KEY,apiBase);els.configDialog.close();await testConnection(true);
+  });
+
+  configureFromUrl();
+  testConnection(false);
+})();
+</script>
+</body>
+</html>
